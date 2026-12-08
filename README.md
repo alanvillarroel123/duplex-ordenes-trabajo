@@ -39,6 +39,13 @@ Los precios y límites de los planes de cada servicio cambian; revísalos en sus
    - `VITE_SUPABASE_ANON_KEY` = la clave anon public
 4. Pulsa **Deploy**. Al terminar tendrás una dirección del tipo `https://duplex-ordenes-trabajo.vercel.app`. Más adelante puedes conectar un dominio propio en **Settings → Domains**.
 
+### 2b. Alternativa: publicar en el hosting propio (cPanel)
+La app se sirve en `https://ot.duplextelecom.com` desde la carpeta `/ot.duplextelecom.com` del cPanel.
+1. Genera la carpeta lista: `VITE_SUPABASE_URL=… VITE_SUPABASE_ANON_KEY=… npm run build` (la clave puede ser la *publishable key*).
+2. Comprime el contenido de `dist/` (incluye `.htaccess`) y súbelo con el Administrador de archivos a `/ot.duplextelecom.com`; luego «Extract».
+3. En Supabase → Authentication → URL Configuration, pon `https://ot.duplextelecom.com` como Site URL.
+Cada actualización de la app requiere repetir estos pasos.
+
 ### 3. Tu usuario de oficina
 1. Abre la app, pulsa **Crear una cuenta** y regístrate con tu correo.
 2. En Supabase, **SQL Editor**, ejecuta (cambiando el correo):
